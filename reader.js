@@ -86,6 +86,10 @@ function pageLayout(){
  const measure=new Map();
  const tw=s=>{if(!measure.has(s))measure.set(s,ctx.measureText(s).width);return measure.get(s)};
  const max=Math.max(4,(box.clientHeight-sz*.4-2)/h),gap=tw(' ');
+ // On a phone the opening sentence can fill the page before the picture
+ // changes. From the paired book entry, keep the next scene selectable too.
+ const pairedStart=fromPage===1&&from===edition?.id&&matchMedia('(max-width:800px)').matches;
+ const firstChange=pairedStart?(plates?.strip[1]?.i??0):0;
  let lines=0,x=0,last=null,page=[];
  layout=[];
  for(let j=0;j<U.length;j++){
@@ -101,7 +105,8 @@ function pageLayout(){
    }
   }
   addText(para);
-  if(page.length&&(start||next>max||page.length>14)){
+  const opening=!layout.length&&j<=firstChange&&next<=10;
+  if(page.length&&(start||(next>max&&!opening)||page.length>14)){
    layout.push(page);page=[];next=0;offset=0;addText(true);
   }
   page.push(j);x=offset;lines=next;last=u;
