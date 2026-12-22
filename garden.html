@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+ <meta name="theme-color" content="#fffaf0">
+ <meta name="description" content="和孩子一起读一页双语故事，在插画里找出故事的线索。">
+ <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+ <title>句与画 · 看图读故事</title>
+ <link rel="icon" href="thumbs/watch.webp" type="image/webp">
+ <link rel="stylesheet" href="garden/garden.css">
+</head>
+<body class="house">
+ <header class="househead">
+   <a class="logotype" href="garden.html"><img src="thumbs/watch.webp" width="38" height="40" alt="">句与画</a>
+   <nav aria-label="书架"><a aria-current="page" href="#books">看图读故事</a><a href="library.html">原著书架</a></nav>
+   <button type="button" id="mine"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4q0-1 1-1h12q1 0 1 1v17l-7-5-7 5Z"/></svg>我的书签</button>
+ </header>
+ <main>
+   <section id="cover" aria-labelledby="feature">
+    <picture><source media="(max-width:680px)" srcset="garden/art/front-sm.webp"><source media="(max-width:1080px)" srcset="garden/art/front-md.webp"><img src="garden/art/front.webp" alt="一只穿蓝外套的小兔在菜叶间捧着红萝卜，望着一只白蝴蝶。" fetchpriority="high"></picture>
+    <div class="invite">
+     <div class="intro">
+      <span class="by" lang="en">Beatrix Potter</span>
+      <h1 id="feature">彼得兔的故事</h1>
+      <div lang="en" class="subtitle">The Tale of Peter Rabbit</div>
+      <p>一件蓝外套，怎么跑到了菜园里？</p>
+      <a href="read.html?book=14838#p1" class="open" id="start">翻开故事<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+     </div>
+    </div>
+   </section>
+   <a id="continue" hidden></a>
+   <section id="books" aria-labelledby="titles">
+    <div class="aisle">
+     <h2 id="titles">今天读哪一本？</h2>
+     <label class="look"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="find" type="search" aria-label="找故事" autocomplete="off" spellcheck="false" placeholder="找故事"></label>
+    </div>
+    <div id="filters" role="group" aria-label="故事分类"></div>
+    <div id="hits" role="status"></div>
+    <div id="empty" role="status"></div>
+    <div id="shelf"></div>
+   </section>
+ </main>
+ <footer><p>故事由英文原作改写，插图由 AI 辅助绘制。</p><a href="demo.html#tips">怎样和孩子一起读？</a><a href="library.html">浏览 46 本原著 ↗</a><a href="#books">回到书架顶部 ↑</a></footer>
+ <noscript>请启用 JavaScript 阅读故事。</noscript>
+ <dialog id="bookmarks" aria-labelledby="marksHeading"><div class="rail"><h2 id="marksHeading">我的书签</h2><button id="closeMarks" type="button" aria-label="关闭">×</button></div><div id="markList"></div></dialog>
+ <script src="garden/index.js"></script>
+ <script src="garden/house.js"></script>
+</body>
+</html>

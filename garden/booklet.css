@@ -1,0 +1,59 @@
+@page{size:A4 landscape;margin:0}
+*{box-sizing:border-box}
+:root{--ink:#163e35;--red:#983f26;--line:#d9c9ae;--body:#463d2d;--ui:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;--book:"Iowan Old Style","Palatino Linotype",Georgia,"Songti SC","STSong","Noto Serif CJK SC","SimSun",serif}
+body,h1,h2,p,figure{margin:0}
+body{font:16px/1.55 var(--ui);color:var(--ink);background:#eee8d9}
+header{background:#fffcf6;display:flex;gap:18px;justify-content:space-between;align-items:center;padding:17px max(5vw,16px)}
+header h1{font:600 25px/1.35 var(--book);text-align:center}
+a{color:inherit;text-underline-offset:4px;text-decoration:none}
+button{font:500 16px/1.3 var(--ui);padding:12px 21px;border:0;background:var(--ink);color:#fffaf1;border-radius:30px;cursor:pointer}
+button:disabled{opacity:.45;cursor:wait}
+#how{max-width:970px;padding:30px 24px 18px;margin:auto}
+#how h2{font:600 24px var(--book);margin-bottom:12px}
+#how p{margin-bottom:8px;color:var(--body)}
+#status{font-size:14px}
+#sheets{font-family:var(--book)}
+.sheet{width:296.96mm;height:209.9mm;display:flex;background:#fffdf8;break-after:page;page-break-inside:avoid;box-sizing:border-box}
+.sheet:last-child{break-after:avoid}
+article{height:209.9mm;width:50%;position:relative;display:flex;flex-direction:column;text-align:center;padding:9mm 10.5mm 10mm;overflow:hidden}
+article img{display:block;aspect-ratio:1.5;object-fit:contain;width:100%;height:auto;flex:none}
+.cap{display:flex;justify-content:space-between;align-items:center;font:500 10.5pt/1.3 var(--ui);color:#70553e;margin-bottom:4mm}
+.cap span:last-child{font:italic 14pt/1 var(--book);color:#8c4025}
+.words{margin:auto 0;display:flex;flex-direction:column;gap:4mm}
+.english{font:normal 18.6pt/1.27 var(--book);text-wrap:balance}
+em{color:var(--red);font-weight:600;font-style:normal}
+.chinese{font:normal 14.3pt/1.58 var(--book);color:var(--body);text-wrap:balance}
+.tell{display:flex;text-align:left;align-items:baseline;gap:3.3mm;min-height:16mm;padding-top:3.2mm;border-top:.2mm solid var(--line);font:11.5pt/1.56 var(--ui);color:#54432e}
+.tell b{white-space:nowrap;font-weight:500;color:var(--red)}
+.brand,.by,.credit{font:10pt/1.5 var(--ui);color:#6f5741}
+.brand{margin:3mm auto 6mm}
+article h2{font:700 22pt/1.24 var(--book);letter-spacing:.025em}
+.cover h2{font-size:24.5pt}
+.enTitle{font:italic 13pt/1.23 var(--book);margin:2.5mm auto 6mm;text-wrap:balance}
+.invite{font:600 14.3pt/1.55 var(--book);text-wrap:balance;margin:auto 0;color:var(--ink)}
+.cover .invite{margin-block:6mm auto}
+.by,.credit{font-size:9.2pt;line-height:1.6}
+.lead{font-size:13pt;line-height:1.55;margin:3.5mm 0 5mm}
+.recap figure{display:flex;justify-content:space-between;align-items:center;border-top:.18mm solid var(--line);min-height:52mm;text-align:center;padding:2.75mm 5mm}
+.recap img{width:67mm}
+.recap figure span{font:12pt var(--ui);color:#796349}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:4mm 5mm}
+.grid figure{font:10.5pt/1.2 var(--book)}
+.grid img{margin-bottom:1.3mm}
+.grid b{margin-right:1.5mm;font-size:11.7pt;color:var(--red)}
+.compare img{width:89mm;margin:0 auto}
+.compare figure{margin-block:auto}
+.compare figcaption{font:13pt/1.25 var(--book);margin-top:2mm;text-wrap:balance}
+.space{border:.2mm solid var(--line);height:140mm}
+.end h2{margin:4.5mm 0 7mm}
+.end img{width:104mm;margin-inline:auto}
+.end .invite{font-weight:600;font-size:15.7pt}
+.end .note{font:10.4pt/1.8 var(--ui);color:#645640;text-align:left}
+.end .brand{margin:6mm 0 0}
+@media screen{
+ #sheets{zoom:var(--scale,1);width:296.96mm;margin:auto}
+ .sheet{margin-bottom:30px;box-shadow:0 9px 25px #211b1324}
+ article+article{border-left:1px dashed #d6cbb8}
+}
+@media screen and (max-width:700px){header{flex-wrap:wrap;gap:8px}h1{order:3;width:100%;margin:7px 0 0}header h1{font-size:21px}button,a{font-size:14px}#how{padding:20px 17px 12px;font-size:14px}#how h2{font-size:20px}}
+@media print{header,#how{display:none}body,.sheet{background:#fff}body{print-color-adjust:exact;-webkit-print-color-adjust:exact}}

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="plate-origin" content="">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#102f2c">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data: blob:; style-src 'self'; script-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="从书架挑一本书，点选英文原文，阅读文字与插画。">
+  <link rel="icon" href="thumbs/watch.webp" type="image/webp">
+  <title>爱丽丝漫游奇境 · 句与画</title>
+  <link rel="stylesheet" href="book.css">
+</head>
+<body>
+<div class="desk">
+  <header>
+    <button class="brand" id="front"><img id="watch" alt=""><b data-w="name"></b></button>
+    <div class="bookname" data-w="novel"></div>
+    <div class="menu">
+      <button id="toStory" data-w="toStory" data-icon="left" hidden></button>
+      <button id="shelf" data-w="shelf" data-icon="shelf"></button>
+      <button id="contents" data-w="contents" data-icon="book"></button>
+      <button id="search" data-w="search" data-icon="search"></button>
+      <button id="gallery" data-w="gallery" data-icon="grid"></button>
+      <span class="bar"></span>
+      <button id="wide" data-w="wide" data-icon="wide" class="square"></button>
+    </div>
+  </header>
+  <main>
+    <article class="binding">
+     <div class="leaf verso">
+      <button class="bookmark" id="bookmark" data-w="bookmark" data-icon="heart"></button>
+      <div class="headline">
+       <button id="chapter" aria-haspopup="dialog"><span class="ornate"></span><span id="chapterNo" lang="en"></span><span class="ornate"></span></button>
+       <h1 id="title" lang="en"></h1>
+      </div>
+      <div class="copy" lang="en" id="copy"></div>
+      <div class="foot">
+        <button id="backPage" data-w="backPage" data-icon="before" class="square"></button>
+        <button id="page" aria-haspopup="dialog"></button>
+        <button id="nextPage" data-w="nextPage" data-icon="after" class="square"></button>
+      </div>
+     </div>
+     <div class="leaf recto">
+      <figure>
+       <button id="picture" class="print" aria-haspopup="dialog"><canvas width="1440" height="960" id="painting" role="img"></canvas></button>
+       <figcaption><span aria-live="polite" id="caption"></span><button id="variation" type="button" hidden>换一幅</button></figcaption>
+      </figure>
+      <div class="foot toolrow">
+        <button id="enlarge" data-icon="wide" data-w="enlarge" aria-haspopup="dialog"></button>
+        <button id="materials" data-icon="layers" data-w="materials"></button>
+        <button id="framing" data-icon="frame" data-w="framing"></button>
+        <span class="spacer"></span>
+        <button id="save" class="square" data-icon="save" data-w="save"></button>
+      </div>
+     </div>
+     <div class="spine"></div>
+    </article>
+    <section class="traverse">
+      <button id="prev" class="move" data-icon="left" data-w="prev"></button>
+      <div id="strip"></div>
+      <button id="next" class="move" data-icon="right" data-w="next"></button>
+    </section>
+    <div id="tutorial" data-w="help"></div>
+  </main>
+</div>
+<div id="notice" role="status" hidden></div>
+<dialog id="single" aria-labelledby="singleText">
+ <button id="returnBook" class="square" data-icon="close" data-w="returnBook" autofocus></button>
+ <div class="singleSpread">
+  <canvas id="singleArt" width="1440" height="960" role="img"></canvas>
+  <p lang="en" id="singleText" aria-live="polite"></p>
+  <button id="singleVariation" type="button" hidden>换一幅</button>
+ </div>
+ <button id="singlePrev" class="square" data-icon="before" data-w="prev"></button>
+ <button id="singleNext" class="square" data-icon="after" data-w="next"></button>
+</dialog>
+<dialog id="dialog" aria-labelledby="dlgTitle">
+ <div class="dlgHeader"><h2 id="dlgTitle"></h2><button id="galleryRead" type="button" hidden>看图读句</button><button id="close" class="square" data-icon="close" data-w="close"></button></div>
+ <div id="pane"></div>
+</dialog>
+<noscript>请启用 JavaScript 阅读本书。</noscript>
+<script src="boot.js"></script>
+</body>
+</html>

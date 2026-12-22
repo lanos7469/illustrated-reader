@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+ <meta name="theme-color" content="#faf4e5">
+ <meta name="description" content="中英双语绘本。轻触插图，在故事里找线索。">
+ <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+ <link rel="icon" href="thumbs/watch.webp" type="image/webp">
+  <script src="garden/start.js" defer></script>
+  <script src="garden/read.js" defer></script>
+ <link rel="stylesheet" href="garden/garden.css">
+ <link rel="stylesheet" href="garden/read.css">
+ <title>看图读故事 · 句与画</title>
+</head>
+<body class="reading">
+<header>
+ <a class="return" href="garden.html#books" aria-label="回到故事书架"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 5-7 7 7 7"/></svg>书架</a>
+ <h1 id="title"></h1>
+ <div class="tools">
+  <button id="enlarge" class="glass" aria-label="放大插图" aria-haspopup="dialog" title="放大插图"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
+  <button id="info" title="对照原文" aria-label="对照原文" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5Q16 3 12 6v14"/></svg><span>原文</span></button>
+  <button id="settings" title="阅读设置" aria-label="阅读设置" aria-haspopup="dialog"><span lang="en">Aa</span></button>
+  <button id="keep" aria-label="收藏本页" title="收藏本页" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4q0-1 1-1h12q1 0 1 1v17l-7-5-7 5Z"/></svg></button>
+ </div>
+</header>
+<main>
+ <article id="spread" aria-label="故事">
+  <figure id="stage">
+   <button id="painting" aria-label="在图中找一找" type="button"><span id="paper"></span></button>
+   <p id="loading" role="status" hidden>正在翻页…</p>
+   <button id="retry" hidden>插图没有打开，再试一次</button>
+  </figure>
+  <div id="leaf">
+   <div id="wonder" hidden>
+    <p>先看图，猜一猜。</p>
+    <button id="reveal">读一读这句话</button>
+   </div>
+   <div class="storytext" aria-live="polite" aria-atomic="true">
+    <p id="english" lang="en"></p>
+    <p id="chinese"></p>
+   </div>
+   <div class="listen">
+    <button id="play" aria-label="朗读英文" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3zM16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></svg><span>听英文</span></button>
+    <button id="speak" aria-label="朗读中文" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3zM16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></svg><span>听中文</span></button>
+   </div>
+   <div class="task">
+    <div class="action">
+     <h2 id="role">找一找</h2>
+     <button id="hint">给我提示</button>
+    </div>
+    <p id="prompt" aria-live="polite"></p>
+    <button id="echo" aria-haspopup="dialog" hidden>和前面比一比</button>
+   </div>
+  </div>
+ </article>
+ <div class="turns">
+  <button id="prev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m7-7-7 7 7 7"/></svg>上一页</button>
+  <button id="pages" aria-label="选页" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg><span id="number"></span></button>
+  <button id="next"><span>下一页</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button>
+ </div>
+</main>
+<dialog id="overlay" aria-labelledby="heading">
+ <div class="rail"><h2 id="heading"></h2><button id="close" aria-label="关闭" autofocus>×</button></div>
+ <div id="inside"></div>
+</dialog>
+<div id="toast" role="status" hidden></div>
+<noscript>请启用 JavaScript 阅读故事。</noscript>
+</body>
+</html>

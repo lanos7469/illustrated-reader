@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width,initial-scale=1">
+ <meta name="theme-color" content="#fffaf0">
+ <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+ <title>对折小书 · 句与画</title>
+ <link rel="icon" href="thumbs/watch.webp" type="image/webp">
+ <link rel="stylesheet" href="garden/booklet.css">
+</head>
+<body>
+ <header>
+  <a id="back" href="garden.html">← 回到书架</a>
+  <h1 id="name">对折小书</h1>
+  <button id="save" disabled>打印或存为 PDF</button>
+ </header>
+ <main>
+  <section id="how">
+   <h2 id="paper">准备插图中</h2>
+   <p>选 A4 纸、横向、双面短边翻转，比例 100%。关闭浏览器页眉和页脚。预览按印刷顺序排列，第一页的右半边是封面。</p>
+   <p id="fold"></p>
+   <p id="status" role="status"></p>
+   <button id="retry" hidden>重新载入</button>
+  </section>
+  <div id="sheets"></div>
+ </main>
+ <noscript>请启用 JavaScript 预览小书。</noscript>
+ <script src="garden/index.js"></script>
+ <script src="garden/booklet.js"></script>
+</body>
+</html>
