@@ -8,9 +8,9 @@
  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
  <link rel="icon" href="thumbs/watch.webp" type="image/webp">
   <script src="garden/start.js" defer></script>
-  <script src="garden/read.js" defer></script>
+  <script src="garden/read.js?v=20261224" defer></script>
  <link rel="stylesheet" href="garden/garden.css">
- <link rel="stylesheet" href="garden/read.css">
+ <link rel="stylesheet" href="garden/read.css?v=20261224">
  <title>看图读故事 · 句与画</title>
 </head>
 <body class="reading">
@@ -39,10 +39,6 @@
    <div class="storytext" aria-live="polite" aria-atomic="true">
     <p id="english" lang="en"></p>
     <p id="chinese"></p>
-   </div>
-   <div class="listen">
-    <button id="play" aria-label="朗读英文" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3zM16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></svg><span>听英文</span></button>
-    <button id="speak" aria-label="朗读中文" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3zM16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></svg><span>听中文</span></button>
    </div>
    <div class="task">
     <div class="action">

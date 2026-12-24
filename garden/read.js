@@ -20,8 +20,8 @@
   const options=get('options',{})||{},marked=get('marks',[]);
   const marks=Array.isArray(marked)?marked.filter(m=>m&&Number.isInteger(m.n)&&shelf.some(t=>t.id===m.id&&m.n>=1&&m.n<=t.count)):[];
   const teacher=new URLSearchParams(location.search).get('mode')==='look';
-  const prefs={large:!!options.large,plain:!teacher&&!!options.plain,slow:!!options.slow,first:options.first==='zh'?'zh':'en',look:teacher||!!options.look};
-  let n=0,p,version=0,toastTimer,loadTimer,spotState='seek',tries=0,active=null,record=null,started=0,shineTimer;
+  const prefs={large:!!options.large,plain:!teacher&&!!options.plain,first:options.first==='zh'?'zh':'en',look:teacher||!!options.look};
+  let n=0,p,version=0,toastTimer,loadTimer,spotState='seek',tries=0,shineTimer;
   const picture=$('painting');
   const original=u=>'index.html?'+(b.book==='alice'?'':'book='+b.book+'&')+'from='+b.id+'&page='+n+'#s'+u;
   const printBook=()=>{
@@ -50,7 +50,7 @@
    announce(put('marks',marks)?i<0?'已放进「我的书签」':'已移除书签':'只能在这次阅读中保留书签。');
   });
   function show(title,mode){
-   stop();$('heading').textContent=title;panel.replaceChildren();overlay.className=mode;
+   $('heading').textContent=title;panel.replaceChildren();overlay.className=mode;
    if(!overlay.open)overlay.showModal();
    overlay.scrollTop=0;$('close').focus({preventScroll:true});
   }
@@ -69,7 +69,6 @@
    document.body.classList.toggle('large',prefs.large);
    document.body.classList.toggle('plain',prefs.plain);
    document.body.classList.toggle('chineseFirst',prefs.first==='zh');
-   if(!active)$('play').querySelector('span').textContent='听英文';
    picture.disabled=prefs.plain;
   }
   on('settings',()=>{
@@ -86,10 +85,9 @@
    };
    opt('放大文字','large',()=>prefs.large,()=>prefs.large=!prefs.large);
    opt('中文放在上面','first',()=>prefs.first==='zh',()=>prefs.first=prefs.first==='zh'?'en':'zh');
-   opt('慢一点朗读','slow',()=>prefs.slow,()=>prefs.slow=!prefs.slow);
    opt('先看图，猜一猜','look',()=>prefs.look,()=>{prefs.look=!prefs.look;if(prefs.look)prefs.plain=false});
    opt('只看图文，收起问题','plain',()=>prefs.plain,()=>{prefs.plain=!prefs.plain;if(prefs.plain)prefs.look=false});
-   panel.append(node('p','点英文里有下划线的词，可以看词义。朗读使用设备上的语音。书签和进度只存在当前浏览器里。','fine'));
+   panel.append(node('p','点英文里有下划线的词，可以看词义。书签和进度只存在当前浏览器里。','fine'));
   });
   on('info',()=>{
    show('对照原文','edition');
@@ -185,39 +183,6 @@
    more.hidden=true;more.setAttribute('role','status');
    panel.append(node('p',question,'comparePrompt'),row,toggle,more);
   });
-  function stop(){
-   clearTimeout(started);
-   if(record){record.onend=record.onerror=null;record=null;window.speechSynthesis?.cancel()}
-   if(!active)return;
-   const control=$(active);
-   control.setAttribute('aria-pressed','false');
-   control.querySelector('span').textContent=active==='play'?'听英文':'听中文';
-   $('english').classList.remove('readingNow');$('chinese').classList.remove('readingNow');active=null;
-  }
-  function speak(key){
-   if(active===key){stop();return}
-   stop();
-   const lang=key==='play'?'en':'zh',s=window.speechSynthesis;
-   const noVoice=()=>{stop();announce('设备上没有可用的'+(lang==='en'?'英文':'中文')+'语音，请先安装本地语音。')};
-   if(!s||!window.SpeechSynthesisUtterance)return noVoice();
-   const voices=s.getVoices().filter(v=>v.localService&&v.lang.toLowerCase().split(/[-_]/)[0]===lang);
-   const preferred=lang==='en'?/en[-_](US|GB)/i:/zh[-_]CN|zh[-_]Hans/i;
-   const voice=voices.find(v=>v.default&&preferred.test(v.lang))||voices.find(v=>/^(Samantha|Daniel|Karen|Ting[ -]?Ting|Mei[ -]?Jia|Microsoft (Zira|Huihui|Xiaoxiao))\b/i.test(v.name)&&preferred.test(v.lang))||voices.find(v=>preferred.test(v.lang))||voices[0];
-   if(!voice)return noVoice();
-   const u=new SpeechSynthesisUtterance(lang==='en'?p.line:p.cn);u.lang=voice.lang;u.voice=voice;
-   u.rate=prefs.slow ? .68 : .86;
-   record=u;active=key;
-   u.onend=()=>{if(record===u)stop()};
-   u.onerror=()=>{if(record===u)noVoice()};
-   u.onstart=()=>{if(record===u){clearTimeout(started);$(lang==='en'?'english':'chinese').classList.add('readingNow')}};
-   $(key).setAttribute('aria-pressed','true');$(key).querySelector('span').textContent='停止';
-   started=setTimeout(()=>{if(record===u)noVoice()},5000);
-   try{s.speak(u)}catch{noVoice()}
-  }
-  window.speechSynthesis?.getVoices();
-  on('play',()=>speak('play'));on('speak',()=>speak('speak'));
-  addEventListener('pagehide',stop);
-  document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
   function pin(cls,spot,label){
    const [x,y,rx,ry]=spot,ring=node('span',null,cls);ring.setAttribute('aria-hidden','true');
    ring.style.left=x+'%';ring.style.top=y+'%';
@@ -327,7 +292,7 @@
    if(next>last){recap();return}
    if(!Number.isInteger(next)||next<1)return;
    if(overlay.open)overlay.close();
-   n=next;p=pages[n-1];tries=0;stop();$('toast').hidden=true;
+   n=next;p=pages[n-1];tries=0;$('toast').hidden=true;
    if(track)try{history.replaceState(null,'','#p'+n)}catch{}
    pageText();remember();showText(!prefs.look||prefs.plain);question('seek');paint();
    if(scrollY>0)scrollTo(0,0);
